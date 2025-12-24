@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Karate Scoring WKF 2025</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+.container {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+.score-box {
+    width: 45%;
+    padding: 20px;
+    border-radius: 10px;
+}
+.aka { background: red; }
+.ao { background: blue; }
+
+.score {
+    font-size: 80px;
+    margin: 10px 0;
+}
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+.penalty {
+    margin-top: 10px;
+}
+.timer {
+    font-size: 70px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>KARATE SCORING WKF 2025</h1>
+
+<div class="timer" id="timer">02:00</div>
+<button onclick="startTimer()">Start</button>
+<button onclick="pauseTimer()">Pause</button>
+<button onclick="resetAll()">Reset</button>
+
+<div class="container">
+
+<!-- AKA -->
+<div class="score-box aka">
+<h2>AKA</h2>
+<div class="score" id="scoreAka">0</div>
+<button onclick="addScore('aka',1)">Yuko (+1)</button>
+<button onclick="addScore('aka',2)">Waza-ari (+2)</button>
+<button onclick="addScore('aka',3)">Ippon (+3)</button>
+
+<div class="penalty">
+<p>Penalty</p>
+<button onclick="addPenalty('aka','C1')">C1</button>
+<button onclick="addPenalty('aka','C2')">C2</button>
+<button onclick="addPenalty('aka','H1')">H1</button>
+<button onclick="addPenalty('aka','H2')">H2</button>
+<p id="penAka">-</p>
+</div>
+</div>
+
+<!-- AO -->
+<div class="score-box ao">
+<h2>AO</h2>
+<div class="score" id="scoreAo">0</div>
+<button onclick="addScore('ao',1)">Yuko (+1)</button>
+<button onclick="addScore('ao',2)">Waza-ari (+2)</button>
+<button onclick="addScore('ao',3)">Ippon (+3)</button>
+
+<div class="penalty">
+<p>Penalty</p>
+<button onclick="addPenalty('ao','C1')">C1</button>
+<button onclick="addPenalty('ao','C2')">C2</button>
+<button onclick="addPenalty('ao','H1')">H1</button>
+<button onclick="addPenalty('ao','H2')">H2</button>
+<p id="penAo">-</p>
+</div>
+</div>
+
+</div>
+
+<script>
+let scoreAka = 0;
+let scoreAo = 0;
+let penAka = [];
+let penAo = [];
+
+let time = 120;
+let timerInterval = null;
+
+function updateTimer() {
+    let min = String(Math.floor(time / 60)).padStart(2, '0');
+    let sec = String(time % 60).padStart(2, '0');
+    document.getElementById("timer").innerText = min + ":" + sec;
+}
+
+function startTimer() {
+    if (timerInterval) return;
+    timerInterval = setInterval(() => {
+        if (time > 0) {
+            time--;
+            updateTimer();
+        }
+    }, 1000);
+}
+
+function pauseTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+}
+
+function resetAll() {
+    pauseTimer();
+    time = 120;
+    scoreAka = 0;
+    scoreAo = 0;
+    penAka = [];
+    penAo = [];
+    document.getElementById("scoreAka").innerText = 0;
+    document.getElementById("scoreAo").innerText = 0;
+    document.getElementById("penAka").innerText = "-";
+    document.getElementById("penAo").innerText = "-";
+    updateTimer();
+}
+
+function addScore(player, value) {
+    if (player === 'aka') {
+        scoreAka += value;
+        document.getElementById("scoreAka").innerText = scoreAka;
+    } else {
+        scoreAo += value;
+        document.getElementById("scoreAo").innerText = scoreAo;
+    }
+}
+
+function addPenalty(player, type) {
+    if (player === 'aka') {
+        penAka.push(type);
+        document.getElementById("penAka").innerText = penAka.join(", ");
+    } else {
+        penAo.push(type);
+        document.getElementById("penAo").innerText = penAo.join(", ");
+    }
+}
+
+updateTimer();
+</script>
+
+</body>
+</html>
